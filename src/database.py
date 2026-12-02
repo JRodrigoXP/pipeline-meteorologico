@@ -1,19 +1,19 @@
 import sqlite3
 
-DB_PATH = "weather.db"
+CAMINHO_BANCO = "weather.db"
 
 
-def get_connection(db_path: str = DB_PATH) -> sqlite3.Connection:
+def obter_conexao(caminho_banco: str = CAMINHO_BANCO) -> sqlite3.Connection:
     """Abre conexão com o banco SQLite configurando row_factory."""
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    return conn
+    conexao = sqlite3.connect(caminho_banco)
+    conexao.row_factory = sqlite3.Row
+    return conexao
 
 
-def init_db(db_path: str = DB_PATH) -> None:
+def inicializar_banco(caminho_banco: str = CAMINHO_BANCO) -> None:
     """Cria a tabela weather_data caso ainda não exista."""
-    with get_connection(db_path) as conn:
-        conn.execute(
+    with obter_conexao(caminho_banco) as conexao:
+        conexao.execute(
             """
             CREATE TABLE IF NOT EXISTS weather_data (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,8 +28,8 @@ def init_db(db_path: str = DB_PATH) -> None:
             )
             """
         )
-        conn.commit()
+        conexao.commit()
 
 
 if __name__ == "__main__":
-    init_db()
+    inicializar_banco()

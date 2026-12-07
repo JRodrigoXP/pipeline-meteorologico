@@ -7,8 +7,6 @@ from src.schemas import RegistroClima, ResultadoPipeline, StatusSaude
 app = FastAPI(title="API Meteorológica - Sergipe", version="0.1.0")
 
 
-
-
 @app.get("/health", response_model=StatusSaude)
 def verificar_saude() -> StatusSaude:
     """Verifica se a API está em execução."""

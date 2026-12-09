@@ -1,8 +1,9 @@
 from fastapi import FastAPI, Query
+from pydantic import BaseModel
 
+from src.schemas import RegistroClima, ResultadoPipeline, StatusSaude
 from src.database import inicializar_banco, obter_conexao
 from src.etl import executar_etl
-from src.schemas import RegistroClima, ResultadoPipeline, StatusSaude
 
 app = FastAPI(title="API Meteorológica - Sergipe", version="0.1.0")
 
